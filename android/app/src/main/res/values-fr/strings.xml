@@ -13,7 +13,7 @@
     <string name="unknown_album">Album inconnu</string>
     <string name="unknown_genre">Genre inconnu</string>
     <string name="various_artists">Artistes variés</string>
-    <string name="library_empty">Aucun morceau importé. Utilisez l\'onglet Importer pour ajouter de la musique.</string>
+    <string name="library_empty">Votre bibliothèque est vide. Trouvez de la musique dans l\'onglet Recherche, ou ajoutez vos propres fichiers depuis l\'onglet Importer.</string>
     <string name="new_playlist">Nouvelle playlist</string>
     <string name="edit_artist">Modifier l\'artiste</string>
     <string name="edit_album">Modifier l\'album</string>
@@ -22,7 +22,7 @@
     <string name="rename_playlist">Renommer la playlist</string>
     <string name="add_to_playlist">Ajouter à une playlist</string>
     <string name="remove_from_playlist">Retirer de la playlist</string>
-    <string name="change_cover">Changer la couverture</string>
+    <string name="change_cover">Changer la pochette</string>
     <string name="change_artist">Changer l\'artiste</string>
     <string name="change_album">Changer l\'album</string>
     <string name="change_image">Changer l\'image</string>
@@ -47,16 +47,16 @@
     <string name="name">Nom</string>
     <string name="save">Enregistrer</string>
     <string name="tap_to_close">%1$s (appuyez pour fermer)</string>
-    <string name="import_title">Importer de la musique</string>
-    <string name="import_text">Choisissez les fichiers audio à ajouter à Myop. Ils sont copiés dans l\'application. Seuls les morceaux importés apparaissent dans la bibliothèque. Vos fichiers d\'origine ne sont pas modifiés.</string>
-    <string name="import_button">Importer des morceaux</string>
+    <string name="import_title">Importer des fichiers audio</string>
+    <string name="import_text">Ajoutez des fichiers audio présents sur ce téléphone. Ils sont copiés dans Myop, vos fichiers d\'origine ne sont pas modifiés. Pour trouver de la musique sur Internet, utilisez l\'onglet Recherche.</string>
+    <string name="import_button">Choisir des fichiers</string>
     <string name="import_progress">Import : %1$d / %2$d</string>
     <string name="up_next">À suivre</string>
     <string name="now_playing">En cours</string>
     <string name="close">Fermer</string>
     <string name="close_player">Fermer le lecteur</string>
     <string name="queue">File de lecture</string>
-    <string name="play_queue">Liste de lecture</string>
+    <string name="play_queue">File de lecture</string>
     <string name="added">Ajouté</string>
     <string name="add_to_library">Ajouter à la bibliothèque</string>
     <string name="stop_preview">Arrêter l\'écoute</string>
@@ -84,7 +84,7 @@
     <string name="track_modified">« %1$s » modifié.</string>
     <string name="track_deleted">« %1$s » supprimé.</string>
     <string name="image_unreadable">Cette image n\'a pas pu être lue (formats pris en charge : JPEG, PNG, WebP, GIF, BMP, HEIC, AVIF). Rien n\'a été changé.</string>
-    <string name="cover_changed">Couverture de « %1$s » modifiée.</string>
+    <string name="cover_changed">Pochette de « %1$s » modifiée.</string>
     <string name="already_in_playlist">Déjà dans « %1$s ».</string>
     <string name="image_changed">Image de « %1$s » modifiée.</string>
     <string name="playlist_created">Playlist « %1$s » créée.</string>
