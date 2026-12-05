@@ -18,6 +18,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.myop.app.ui.LanguageScreen
 import com.myop.app.ui.MyopApp
+import com.myop.app.ui.UpdatesChoiceScreen
 import com.myop.app.ui.theme.MyopTheme
 
 class MainActivity : ComponentActivity() {
@@ -33,12 +34,21 @@ class MainActivity : ComponentActivity() {
         ) {
             permissions.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
+        Updater.launchCheck(applicationContext)
         setContent {
             val player: PlayerViewModel = viewModel()
             val accent by player.accent.collectAsStateWithLifecycle()
             var chosen by remember { mutableStateOf(Language.chosen(this) != null) }
+            var updates by remember { mutableStateOf(Updater.auto(this) != null) }
             MyopTheme(accent = accent) {
-                if (chosen) MyopApp() else LanguageScreen { chosen = true }
+                when {
+                    !chosen -> LanguageScreen { chosen = true }
+                    !updates -> UpdatesChoiceScreen {
+                        updates = true
+                        Updater.launchCheck(applicationContext)
+                    }
+                    else -> MyopApp()
+                }
             }
         }
     }

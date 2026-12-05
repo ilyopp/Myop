@@ -11,7 +11,16 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Button
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Switch
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myop.app.Updater
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -61,6 +70,98 @@ fun SettingsScreen() {
                     headlineContent = { Text(name) },
                 )
             }
+        }
+        UpdatesSection()
+    }
+}
+
+@Composable
+private fun UpdatesSection() {
+    val context = LocalContext.current.applicationContext
+    val state by Updater.state.collectAsStateWithLifecycle()
+    var auto by remember { mutableStateOf(Updater.auto(context) == true) }
+    val busy = state is Updater.State.Checking || state is Updater.State.Downloading
+    Text(
+        stringResource(R.string.updates),
+        style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier.padding(start = 16.dp, top = 20.dp, bottom = 4.dp),
+    )
+    ListItem(
+        modifier = Modifier.toggleable(value = auto, role = Role.Switch) {
+            auto = it
+            Updater.setAuto(context, it)
+        },
+        headlineContent = { Text(stringResource(R.string.auto_updates)) },
+        supportingContent = { Text(stringResource(R.string.auto_updates_text)) },
+        trailingContent = { Switch(checked = auto, onCheckedChange = null) },
+    )
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            stringResource(R.string.version, Updater.current(context)),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        val status = when (val s = state) {
+            Updater.State.Idle -> null
+            Updater.State.Checking -> stringResource(R.string.update_checking)
+            Updater.State.UpToDate -> stringResource(R.string.update_none)
+            is Updater.State.Available -> stringResource(R.string.update_available, s.version)
+            is Updater.State.Downloading -> stringResource(R.string.update_downloading, s.percent)
+            Updater.State.Installing -> stringResource(R.string.update_installing)
+            is Updater.State.Failed -> stringResource(s.res)
+        }
+        status?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        (state as? Updater.State.Downloading)?.let {
+            LinearProgressIndicator(progress = { it.percent / 100f }, modifier = Modifier.fillMaxWidth())
+        }
+        if (state is Updater.State.Available) {
+            Button(onClick = { Updater.startInstall(context) }) { Text(stringResource(R.string.update_install)) }
+        } else {
+            OutlinedButton(enabled = !busy, onClick = { Updater.startCheck(context, install = false) }) {
+                Text(stringResource(R.string.check_updates))
+            }
+        }
+    }
+}
+
+@Composable
+fun UpdatesChoiceScreen(onChosen: () -> Unit) {
+    val context = LocalContext.current.applicationContext
+    Surface(Modifier.fillMaxSize()) {
+        Column(
+            Modifier.fillMaxSize().padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(stringResource(R.string.auto_updates), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+            Text(
+                stringResource(R.string.updates_question),
+                style = MaterialTheme.typography.bodyLarge,
+                textAlign = TextAlign.Center,
+            )
+            Button(
+                onClick = {
+                    Updater.setAuto(context, true)
+                    onChosen()
+                },
+                modifier = Modifier.fillMaxWidth().widthIn(max = 360.dp),
+            ) { Text(stringResource(R.string.enable)) }
+            OutlinedButton(
+                onClick = {
+                    Updater.setAuto(context, false)
+                    onChosen()
+                },
+                modifier = Modifier.fillMaxWidth().widthIn(max = 360.dp),
+            ) { Text(stringResource(R.string.not_now)) }
+            Text(
+                stringResource(R.string.updates_settings_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
         }
     }
 }

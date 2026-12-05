@@ -10,6 +10,11 @@ A local-first music player for Android 12+, written in Kotlin with Jetpack Compo
 - **Background playback** with Media3: notification, lock screen, Bluetooth headsets, shuffle and repeat.
 - **Interface**: cover carousel, long-press fan menu, full-screen player with an animated blurred background, colors taken from the current cover (Material You).
 - **Languages**: English and French, chosen on first launch and changeable in Settings.
+- **Automatic updates** from GitHub releases (opt-in on first launch, changeable in Settings, with a manual "Check for updates" button). Android verifies that each update is signed with the same key.
+
+## Install
+
+Download the APK for your phone from the [latest release](https://github.com/ilyopp/Myop/releases/latest) (`arm64-v8a` for almost every recent phone) and allow installing from unknown sources when Android asks. From version 1.1 on, Myop can update itself.
 
 ## Tech
 

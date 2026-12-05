@@ -120,4 +120,21 @@
         <item quantity="other">%d illisibles</item>
         <item quantity="many">%d illisibles</item>
     </plurals>
+    <string name="updates">Mises à jour</string>
+    <string name="auto_updates">Mises à jour automatiques</string>
+    <string name="auto_updates_text">Installer les nouvelles versions publiées sur GitHub.</string>
+    <string name="version">Version %1$s</string>
+    <string name="check_updates">Rechercher une mise à jour</string>
+    <string name="update_checking">Recherche…</string>
+    <string name="update_none">Myop est à jour.</string>
+    <string name="update_available">La version %1$s est disponible.</string>
+    <string name="update_install">Installer</string>
+    <string name="update_downloading">Téléchargement… %1$d %%</string>
+    <string name="update_installing">Installation…</string>
+    <string name="update_failed">La mise à jour a échoué.</string>
+    <string name="update_offline">Impossible de joindre GitHub.</string>
+    <string name="updates_question">Myop peut vérifier sur GitHub au lancement si une nouvelle version existe et l\'installer.</string>
+    <string name="enable">Activer</string>
+    <string name="not_now">Non merci</string>
+    <string name="updates_settings_hint">Vous pourrez changer ce choix dans les Réglages.</string>
 </resources>
