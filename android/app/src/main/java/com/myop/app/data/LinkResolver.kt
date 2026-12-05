@@ -6,11 +6,16 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import okhttp3.Dns
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
+import okhttp3.dnsoverhttps.DnsOverHttps
 import okhttp3.Request
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException
+import java.net.InetAddress
+import java.net.UnknownHostException
 import java.util.concurrent.TimeUnit
 
 sealed interface Query {
@@ -32,7 +37,24 @@ object LinkResolver {
         "soundcloud.com/", "deezer.com/", "music.apple.com/",
     )
 
-    private val client = OkHttpClient.Builder().followRedirects(true).build()
+    private val doh = DnsOverHttps.Builder()
+        .client(OkHttpClient())
+        .url("https://cloudflare-dns.com/dns-query".toHttpUrl())
+        .bootstrapDnsHosts(InetAddress.getByAddress(byteArrayOf(1, 1, 1, 1)), InetAddress.getByAddress(byteArrayOf(1, 0, 0, 1)))
+        .build()
+
+    private val dns = object : Dns {
+        override fun lookup(hostname: String): List<InetAddress> {
+            val system = try {
+                Dns.SYSTEM.lookup(hostname).filterNot { it.isAnyLocalAddress || it.isLoopbackAddress }
+            } catch (e: UnknownHostException) {
+                emptyList()
+            }
+            return system.ifEmpty { doh.lookup(hostname) }
+        }
+    }
+
+    private val client = OkHttpClient.Builder().followRedirects(true).dns(dns).build()
 
     fun clean(input: String): String {
         val text = input.trim().trim('<', '>')
